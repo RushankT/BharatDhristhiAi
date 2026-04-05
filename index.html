@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BharatDrishti — India Village Image Collection Platform</title>
+<style>
+  :root {
+    --saffron: #FF6B35;
+    --saffron-light: #FFF0E8;
+    --saffron-dark: #CC4A1A;
+    --navy: #0F3460;
+    --navy-deep: #0A2342;
+    --navy-light: #E8EEF7;
+    --crimson: #E94560;
+    --green: #2D6A4F;
+    --green-light: #E8F5E9;
+    --amber: #F59E0B;
+    --amber-light: #FEF3C7;
+    --bg: #F6F3EC;
+    --bg-alt: #FFFDF8;
+    --surface: #FFFFFF;
+    --surface-2: #FCFBF7;
+    --border: #E6DFD4;
+    --text: #1D2433;
+    --text-2: #576074;
+    --text-3: #8B8F9A;
+    --shadow: 0 10px 30px rgba(16, 35, 66, 0.08);
+    --shadow-lg: 0 24px 60px rgba(16, 35, 66, 0.14);
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(255,107,53,0.08), transparent 30%),
+      radial-gradient(circle at top right, rgba(15,52,96,0.08), transparent 28%),
+      linear-gradient(180deg, #fffdf8 0%, var(--bg) 28%, #f8f5ef 100%);
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  /* NAV */
+  .topnav {
+    background: rgba(10,35,66,0.9);
+    backdrop-filter: blur(18px);
+    color: white;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    height: 68px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 10px 30px rgba(10, 35, 66, 0.18);
+  }
+  .topnav .logo {
+    font-weight: 800;
+    font-size: 20px;
+    color: #FFA07B;
+    letter-spacing: -0.4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topnav .logo .flag { font-size: 20px; }
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    padding: 6px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 999px;
+  }
+  .nav-tab {
+    padding: 0 16px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    color: rgba(255,255,255,0.72);
+    border-radius: 999px;
+    transition: all .2s ease;
+    white-space: nowrap;
+    letter-spacing: .2px;
+  }
+  .nav-tab:hover { color: white; background: rgba(255,255,255,0.08); }
+  .nav-tab.active {
+    color: white;
+    background: linear-gradient(135deg, var(--saffron), #ff8d61);
+    box-shadow: 0 10px 24px rgba(255,107,53,0.28);
+  }
+  .nav-tag { background: var(--crimson); color: white; font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 10px; margin-left: 6px; }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* HERO */
+  .hero {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.12), transparent 18%),
+      radial-gradient(circle at 80% 30%, rgba(255,107,53,0.16), transparent 16%),
+      linear-gradient(135deg, var(--navy-deep) 0%, #14345f 45%, #1f4e8f 100%);
+    color: white;
+    padding: 4.5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-bottom-left-radius: 34px;
+    border-bottom-right-radius: 34px;
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,0.06);
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.035'%3E%3Ccircle cx='18' cy='18' r='10'/%3E%3Ccircle cx='54' cy='18' r='10'/%3E%3Ccircle cx='18' cy='54' r='10'/%3E%3Ccircle cx='54' cy='54' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -80px;
+    top: -160px;
+    background: radial-gradient(circle, rgba(255,173,122,0.22), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-title { font-size: 4rem; font-weight: 900; letter-spacing: -1.6px; color: #ff8a5d; position: relative; text-shadow: 0 10px 24px rgba(0,0,0,0.16); }
+  .hero-sub { font-size: 1.22rem; color: rgba(255,255,255,0.82); margin-top: .85rem; position: relative; font-weight: 500; }
+  .hero-stats { display: flex; gap: 1rem; justify-content: center; margin-top: 2.4rem; position: relative; flex-wrap: wrap; }
+  .stat-pill {
+    min-width: 150px;
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 24px;
+    padding: .85rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .stat-pill .num { font-size: 2rem; font-weight: 800; color: #ff8f63; letter-spacing: -.6px; }
+  .stat-pill .lbl { font-size: 11px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: .8px; }
+  .hero-cta-wrap { position: relative; margin-top: 2rem; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: .95rem 1.4rem;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    cursor: pointer;
+    border: none;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .hero-cta.primary {
+    background: linear-gradient(135deg, var(--saffron), #ff966b);
+    color: white;
+    box-shadow: 0 16px 32px rgba(255,107,53,0.28);
+  }
+  .hero-cta.primary:hover { transform: translateY(-1px); box-shadow: 0 20px 36px rgba(255,107,53,0.34); }
+  .hero-cta.secondary {
+    background: rgba(255,255,255,0.08);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.14);
+    backdrop-filter: blur(10px);
+  }
+  .demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: .45rem .9rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.88);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    position: relative;
+    margin-bottom: 1.1rem;
+  }
+  .demo-badge::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #7EF0A9;
+    box-shadow: 0 0 0 5px rgba(126,240,169,0.16);
+  }
+  .preview-strip {
+    background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(15,52,96,0.06));
+    border: 1px solid rgba(15,52,96,0.08);
+    border-radius: 22px;
+    padding: 1.2rem 1.35rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+  .preview-strip h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--navy-deep);
+    margin-bottom: .4rem;
+  }
+  .preview-strip p {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.7;
+  }
+  .mini-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: .45rem .8rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .scope-footer {
+    margin-top: 2rem;
+    padding: 1.2rem 1.3rem;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.88), rgba(252,251,247,0.92));
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .scope-footer h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--navy-deep);
+    margin-bottom: .45rem;
+  }
+  .scope-footer p {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.7;
+  }
+
+  /* LAYOUT */
+  .page { max-width: 1240px; margin: 0 auto; padding: 2.5rem 2rem 3rem; }
+  .section-title {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--navy-deep);
+    margin-bottom: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    letter-spacing: -.4px;
+  }
+  .section-title::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--saffron), #ffb08d);
+    box-shadow: 0 0 0 5px rgba(255,107,53,0.12);
+    flex-shrink: 0;
+  }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(15,52,96,0.18), transparent); }
+
+  /* CARDS */
+  .card {
+    background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: rgba(255,107,53,0.18); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+
+  /* KPI */
+  .kpi {
+    background: linear-gradient(180deg, #ffffff 0%, #fcfbf7 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.35rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .kpi .kpi-num { font-size: 2.35rem; font-weight: 900; color: var(--navy-deep); letter-spacing: -.8px; }
+  .kpi .kpi-label { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .9px; margin-top: 6px; }
+  .kpi .kpi-change { font-size: 12px; color: var(--green); font-weight: 700; margin-top: 6px; }
+
+  /* MOBILE FRAME */
+  .device-wrap { display: flex; gap: 3rem; align-items: flex-start; flex-wrap: wrap; }
+  .device { width: 360px; background: linear-gradient(180deg, #1a1a1f 0%, #09090c 100%); border-radius: 42px; padding: 12px; box-shadow: 0 30px 80px rgba(7, 16, 33, 0.32); flex-shrink: 0; border: 1px solid rgba(255,255,255,0.05); }
+  .device-inner { background: var(--surface); border-radius: 30px; overflow: hidden; height: 680px; position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04); }
+  .screen { position: absolute; inset: 0; overflow-y: auto; display: none; }
+  .screen.active { display: block; }
+  .device-notch { height: 28px; background: #111; border-radius: 0 0 20px 20px; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 120px; z-index: 10; }
+  .screen-content { padding-top: 36px; }
+
+  /* MOBILE UI COMPONENTS */
+  .mob-header { background: linear-gradient(135deg, var(--navy-deep), var(--navy)); color: white; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 12px; }
+  .mob-header h3 { font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
+  .mob-header .back { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; border: 1px solid rgba(255,255,255,0.1); }
+  .mob-body { padding: 1.25rem; }
+  .mob-label { font-size: 12px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .5px; margin-bottom: .4rem; }
+  .mob-input { width: 100%; padding: .8rem 1rem; border: 1.5px solid var(--border); border-radius: 14px; font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s; background: #fff; }
+  .mob-input:focus { border-color: var(--saffron); box-shadow: 0 0 0 4px rgba(255,107,53,0.12); }
+  .mob-select { width: 100%; padding: .8rem 1rem; border: 1.5px solid var(--border); border-radius: 14px; font-size: 15px; background: white; }
+  .mob-btn { width: 100%; padding: .95rem; background: linear-gradient(135deg, var(--saffron), #ff8758); color: white; border: none; border-radius: 15px; font-size: 16px; font-weight: 800; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .2s; box-shadow: 0 12px 24px rgba(255,107,53,0.22); }
+  .mob-btn:hover { background: linear-gradient(135deg, var(--saffron-dark), var(--saffron)); transform: translateY(-1px); }
+  .mob-btn.secondary { background: linear-gradient(180deg, #f3f7fc, #e8eef7); color: var(--navy); box-shadow: none; }
+  .mob-btn.outline { background: transparent; color: var(--saffron); border: 2px solid var(--saffron); }
+  .mb-12 { margin-bottom: 12px; }
+  .mb-20 { margin-bottom: 20px; }
+
+  /* LANG GRID */
+  .lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lang-item { padding: .68rem .75rem; border: 1.5px solid var(--border); border-radius: 12px; font-size: 13px; cursor: pointer; transition: all .15s; text-align: center; }
+  .lang-item:hover, .lang-item.sel { border-color: var(--saffron); background: var(--saffron-light); color: var(--saffron-dark); font-weight: 600; }
+
+  /* PHOTO AREA */
+  .photo-area { background: #F5F5F0; border: 2px dashed var(--border); border-radius: 16px; padding: 2rem; text-align: center; margin-bottom: 16px; cursor: pointer; transition: all .2s; }
+  .photo-area:hover { border-color: var(--saffron); background: var(--saffron-light); }
+  .photo-icon { font-size: 2.5rem; margin-bottom: .5rem; }
+  .photo-area p { font-size: 14px; color: var(--text-3); }
+
+  /* PROGRESS BAR */
+  .prog-bar { background: var(--border); border-radius: 100px; height: 8px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--saffron), var(--crimson)); border-radius: 100px; transition: width .6s ease; }
+
+  /* LOCATION BADGE */
+  .loc-badge { background: linear-gradient(180deg, #eff5ff, #e8eef7); border: 1.5px solid rgba(15,52,96,0.18); border-radius: 14px; padding: .85rem 1rem; display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .loc-badge .pin { font-size: 18px; }
+  .loc-badge .loc-text { font-size: 13px; color: var(--navy); font-weight: 600; }
+  .loc-badge .loc-sub { font-size: 11px; color: var(--text-2); }
+  .loc-badge .edit { margin-left: auto; font-size: 12px; color: var(--saffron); cursor: pointer; font-weight: 600; }
+
+  /* DESCRIPTION */
+  .desc-area { width: 100%; padding: .75rem 1rem; border: 1.5px solid var(--border); border-radius: 12px; font-size: 14px; resize: none; height: 100px; outline: none; }
+  .desc-area:focus { border-color: var(--saffron); }
+  .word-count { font-size: 11px; color: var(--text-3); text-align: right; margin-top: 4px; }
+  .voice-btn { display: flex; align-items: center; gap: 6px; padding: .65rem 1rem; border: 1.5px solid rgba(255,107,53,0.3); border-radius: 100px; background: linear-gradient(180deg, #fff7f2, var(--saffron-light)); color: var(--saffron-dark); font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 12px; width: fit-content; }
+
+  /* SUCCESS */
+  .success-icon { width: 72px; height: 72px; background: var(--green-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 1.5rem auto 1rem; }
+  .contrib-count { font-size: 2.5rem; font-weight: 800; color: var(--saffron); text-align: center; }
+  .contrib-label { font-size: 14px; color: var(--text-2); text-align: center; margin-bottom: 1rem; }
+
+  /* SCREEN NAV DOTS */
+  .screen-dots { display: flex; gap: 6px; justify-content: center; padding: .75rem; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border); transition: all .2s; }
+  .dot.active { background: var(--saffron); width: 20px; border-radius: 3px; }
+
+  /* FLOW DESCRIPTION */
+  .flow-info { flex: 1; min-width: 280px; }
+  .flow-step { display: flex; gap: 16px; margin-bottom: 1.2rem; align-items: flex-start; }
+  .step-num { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--saffron), #ff8e62); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; flex-shrink: 0; box-shadow: 0 10px 18px rgba(255,107,53,0.18); }
+  .step-body h4 { font-size: 15px; font-weight: 800; color: var(--navy-deep); margin-bottom: 4px; }
+  .step-body p { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+
+  /* ADMIN DASHBOARD */
+  .admin-panel { background: #F0F4F8; min-height: 100vh; }
+  .admin-sidebar { width: 220px; background: linear-gradient(180deg, var(--navy-deep), var(--navy)); height: 100vh; position: fixed; top: 0; left: 0; padding: 1.5rem 1rem; border-right: 1px solid rgba(255,255,255,0.06); }
+  .admin-main { margin-left: 220px; padding: 1.5rem; }
+  .sidebar-logo { color: var(--saffron); font-weight: 800; font-size: 16px; margin-bottom: 2rem; display: flex; align-items: center; gap: 8px; }
+  .sidebar-nav { display: flex; flex-direction: column; gap: 4px; }
+  .sidebar-item { padding: .75rem 1rem; border-radius: 14px; color: rgba(255,255,255,0.68); font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all .15s; }
+  .sidebar-item:hover { background: rgba(255,255,255,0.08); color: white; }
+  .sidebar-item.active { background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,107,53,0.08)); color: #ffb291; font-weight: 700; }
+  .sidebar-item .icon { font-size: 16px; width: 20px; text-align: center; }
+
+  /* INDIA MAP */
+  .india-map-wrap { position: relative; }
+  .india-map-placeholder { background: linear-gradient(135deg, #E8F4FD, #F0F8FF); border-radius: 16px; padding: 1.5rem; min-height: 320px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .map-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1rem; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+
+  /* IMAGE GALLERY */
+  .img-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .img-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; transition: transform .15s, box-shadow .15s; box-shadow: var(--shadow); }
+  .img-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+  .img-thumb { height: 140px; background: linear-gradient(135deg, #E8EEF7, #F5F0E8); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; position: relative; }
+  .img-meta { padding: .75rem; }
+  .img-district { font-size: 11px; color: var(--saffron); font-weight: 700; text-transform: uppercase; letter-spacing: .4px; }
+  .img-caption { font-size: 12px; color: var(--text-2); margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .img-footer { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .status-badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 100px; }
+  .status-badge.pending { background: var(--amber-light); color: #92400E; }
+  .status-badge.approved { background: var(--green-light); color: var(--green); }
+  .status-badge.rejected { background: #FEE2E2; color: #991B1B; }
+
+  /* COVERAGE TABLE */
+  .cov-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .cov-table th { text-align: left; padding: .5rem .75rem; color: var(--text-3); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: .4px; border-bottom: 2px solid var(--border); }
+  .cov-table td { padding: .625rem .75rem; border-bottom: 1px solid var(--border); color: var(--text); }
+  .cov-table tr:hover td { background: var(--bg); }
+  .bar-mini { height: 6px; background: var(--border); border-radius: 100px; overflow: hidden; width: 80px; display: inline-block; vertical-align: middle; }
+  .bar-mini-fill { height: 100%; border-radius: 100px; }
+
+  /* FILTER BAR */
+  .filter-bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 1rem 1.5rem; background: rgba(255,255,255,0.78); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .filter-select { padding: .6rem .8rem; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; background: var(--surface); color: var(--text); }
+  .filter-search { flex: 1; min-width: 200px; padding: .6rem .8rem; border: 1px solid var(--border); border-radius: 10px; font-size: 13px; }
+  .action-btn { padding: .65rem 1rem; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; border: none; }
+  .action-btn.primary { background: var(--saffron); color: white; }
+  .action-btn.ghost { background: transparent; border: 1px solid var(--border); color: var(--text-2); }
+
+  /* REVIEW MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; display: none; align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: white; border-radius: 26px; width: 800px; max-width: 95vw; max-height: 85vh; overflow-y: auto; box-shadow: 0 30px 80px rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.5); }
+  .modal-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; }
+  .modal-header h3 { font-size: 16px; font-weight: 700; }
+  .modal-close { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: var(--bg); border: none; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+  .modal-body { padding: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .modal-img { background: linear-gradient(135deg, #E8EEF7, #F5F0E8); border-radius: 12px; height: 280px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+  .review-actions { display: flex; gap: 12px; padding: 1rem 1.5rem; border-top: 1px solid var(--border); }
+  .rev-btn { flex: 1; padding: .75rem; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .rev-btn.approve { background: var(--green-light); color: var(--green); }
+  .rev-btn.reject { background: #FEE2E2; color: #991B1B; }
+  .rev-btn.flag { background: var(--amber-light); color: #92400E; }
+  .meta-row { display: flex; flex-direction: column; gap: 12px; }
+  .meta-item label { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .4px; font-weight: 600; display: block; margin-bottom: 4px; }
+  .meta-item p { font-size: 14px; color: var(--text); }
+
+  /* WATERFALL / USER FLOW */
+  .flow-diagram { padding: 2rem; }
+  .flow-lane { margin-bottom: 2rem; }
+  .lane-title { font-size: 12px; font-weight: 800; color: var(--text-3); text-transform: uppercase; letter-spacing: .7px; margin-bottom: 1rem; padding-left: 12px; border-left: 3px solid var(--saffron); }
+  .flow-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .flow-box { background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px; padding: .85rem 1rem; font-size: 13px; font-weight: 700; color: var(--navy); min-width: 120px; text-align: center; cursor: pointer; transition: all .15s; box-shadow: var(--shadow); }
+  .flow-box:hover { border-color: var(--saffron); color: var(--saffron); }
+  .flow-box.highlight { background: var(--saffron); border-color: var(--saffron); color: white; }
+  .flow-box.admin-box { background: var(--navy-light); border-color: var(--navy); color: var(--navy); }
+  .flow-arrow { color: var(--saffron); font-size: 18px; font-weight: 700; }
+  .flow-decision { background: var(--amber-light); border: 1.5px solid var(--amber); border-radius: 12px; padding: .75rem 1rem; font-size: 13px; font-weight: 600; color: #92400E; min-width: 120px; text-align: center; }
+
+  /* TABS */
+  .tab-bar { display: flex; border-bottom: 2px solid rgba(15,52,96,0.08); margin-bottom: 1.5rem; gap: 6px; }
+  .tab { padding: .8rem 1.2rem; font-size: 14px; font-weight: 700; color: var(--text-3); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .15s; border-top-left-radius: 12px; border-top-right-radius: 12px; }
+  .tab.active { color: var(--saffron); border-bottom-color: var(--saffron); background: rgba(255,107,53,0.04); }
+
+  /* METRIC TABLE */
+  .metric-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; overflow: hidden; }
+  .metric-table th { background: linear-gradient(135deg, var(--navy-deep), var(--navy)); color: white; padding: .9rem 1rem; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+  .metric-table th:first-child { border-radius: 10px 0 0 10px; }
+  .metric-table th:last-child { border-radius: 0 10px 10px 0; }
+  .metric-table td { padding: .9rem 1rem; border-bottom: 1px solid var(--border); background: rgba(255,255,255,0.72); }
+  .metric-table tr:last-child td { border-bottom: none; }
+  .metric-table tr:hover td { background: #fffaf5; }
+  .target-pill { display: inline-block; background: var(--saffron-light); color: var(--saffron-dark); border-radius: 100px; padding: 2px 10px; font-weight: 700; font-size: 12px; }
+  .feat-status { display: inline-block; min-width: 84px; text-align: center; border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; }
+  .feat-status.live { background: var(--green-light); color: var(--green); }
+  .feat-status.planned { background: var(--navy-light); color: var(--navy); }
+
+  /* OTP BOXES */
+  .otp-row { display: flex; gap: 8px; justify-content: center; margin: 1rem 0; }
+  .otp-box { width: 44px; height: 52px; border: 2px solid var(--border); border-radius: 10px; text-align: center; font-size: 22px; font-weight: 700; color: var(--navy); outline: none; }
+  .otp-box:focus { border-color: var(--saffron); }
+  .onboard-card { border-radius: 20px; padding: 1rem; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.08); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
+  .journey-card { border: 2px solid var(--border); border-radius: 20px; padding: 1rem; cursor: pointer; transition: all .2s; background: linear-gradient(180deg, #fff 0%, #fcfbf8 100%); }
+  .journey-card:hover { border-color: var(--saffron); box-shadow: var(--shadow); transform: translateY(-1px); }
+  .journey-card.selected { border-color: var(--saffron); background: var(--saffron-light); box-shadow: 0 10px 24px rgba(255,107,53,0.12); }
+  .journey-chip { display: inline-flex; align-items: center; gap: 6px; padding: .35rem .75rem; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; }
+  .mini-stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: .875rem; text-align: center; }
+  .mini-stat strong { display: block; font-size: 1.05rem; color: white; }
+  .mini-stat span { font-size: 11px; color: rgba(255,255,255,0.65); text-transform: uppercase; letter-spacing: .4px; }
+
+  /* CAMERA UI */
+  .camera-view { background: #000; height: 240px; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.4); font-size: 14px; position: relative; margin-bottom: 12px; overflow: hidden; }
+  .camera-view::before { content: ''; position: absolute; inset: 12px; border: 2px solid rgba(255,255,255,0.3); border-radius: 8px; }
+  .camera-corner { position: absolute; width: 20px; height: 20px; border-color: var(--saffron); border-style: solid; }
+  .camera-corner.tl { top: 16px; left: 16px; border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
+  .camera-corner.tr { top: 16px; right: 16px; border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
+  .camera-corner.bl { bottom: 16px; left: 16px; border-width: 0 0 3px 3px; border-radius: 0 0 0 4px; }
+  .camera-corner.br { bottom: 16px; right: 16px; border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
+  .shutter { width: 56px; height: 56px; border-radius: 50%; background: var(--saffron); border: 4px solid white; margin: 0 auto; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .quality-check { display: flex; gap: 8px; align-items: center; background: var(--green-light); border-radius: 10px; padding: .5rem .75rem; font-size: 12px; color: var(--green); font-weight: 600; margin-bottom: 12px; }
+
+  /* INDIA SVG MAP PLACEHOLDER */
+  .india-svg-container { position: relative; display: flex; justify-content: center; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .device-wrap { flex-direction: column; align-items: center; }
+    .admin-sidebar { display: none; }
+    .admin-main { margin-left: 0; }
+    .modal-body { grid-template-columns: 1fr; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    .topnav { height: auto; padding: 1rem; flex-wrap: wrap; }
+    .nav-tabs { width: 100%; justify-content: flex-start; overflow-x: auto; }
+  }
+  @media (max-width: 600px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .hero-title { font-size: 2rem; }
+    .hero-sub { font-size: 1rem; }
+    .device { width: 100%; max-width: 360px; }
+    .page { padding: 1.5rem 1rem 2rem; }
+    .stat-pill { min-width: 135px; }
+  }
+
+  /* OFFLINE BANNER */
+  .offline-banner { background: #1A1A2E; color: white; padding: .75rem 1.25rem; font-size: 13px; display: flex; align-items: center; gap: 10px; border-radius: 12px; margin-bottom: 12px; }
+  .offline-icon { width: 28px; height: 28px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .sync-badge { margin-left: auto; background: var(--amber); color: #000; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 100px; }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="logo"><span class="flag">🇮🇳</span> BharatDrishti</div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" data-panel="overview" onclick="showPanel('overview')">Overview</div>
+    <div class="nav-tab" data-panel="contributor" onclick="showPanel('contributor')">App <span class="nav-tag">Mobile</span></div>
+    <div class="nav-tab" data-panel="flows" onclick="showPanel('flows')">User Flows</div>
+    <div class="nav-tab" data-panel="features" onclick="showPanel('features')">Features</div>
+    <div class="nav-tab" data-panel="metrics" onclick="showPanel('metrics')">Targets &amp; Outcomes</div>
+  </div>
+</nav>
+
+<!-- OVERVIEW PANEL -->
+<div id="panel-overview" class="panel active">
+  <div class="hero">
+    <div class="demo-badge">Demo Mode · Interactive Product Preview</div>
+    <div class="hero-title">BharatDrishti 🇮🇳</div>
+    <div class="hero-sub">Teaching AI to see India — one village at a time</div>
+    <div class="hero-stats">
+      <div class="stat-pill"><span class="num">640K+</span><span class="lbl">Villages</span></div>
+      <div class="stat-pill"><span class="num">800+</span><span class="lbl">Districts</span></div>
+      <div class="stat-pill"><span class="num">1,000</span><span class="lbl">Images / Village</span></div>
+      <div class="stat-pill"><span class="num">22</span><span class="lbl">Languages</span></div>
+      <div class="stat-pill"><span class="num">10M+</span><span class="lbl">Year-1 Target</span></div>
+    </div>
+    <div class="hero-cta-wrap">
+      <button class="hero-cta primary" onclick="showPanel('contributor')">Open Interactive App Prototype →</button>
+      <button class="hero-cta secondary" onclick="showPanel('flows')">View User Flows</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="preview-strip">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+        <div>
+          <h3>Recommended click path</h3>
+          <p>Start with <strong>Overview</strong>, then click <strong>Open Interactive App Prototype</strong>, choose either <strong>Contributor</strong> or <strong>Admin Reviewer</strong>, verify with OTP, and explore the role-specific experience.</p>
+        </div>
+        <div class="mini-note">Best viewed in this order</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 2rem;">
+      <h2 class="section-title">The Problem We're Solving</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: .75rem;">🧠</div>
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: .5rem;">AI's Visual Blind Spot</h3>
+          <p style="font-size: 14px; color: var(--text-2); line-height: 1.7;">Models like CLIP and GPT-4V can identify the Eiffel Tower instantly — but fail on a Durga Puja pandal, a handpump in rural Rohtak, or a chulha-lit village kitchen. India's 1.4 billion people are invisible to AI.</p>
+        </div>
+        <div class="card">
+          <div style="font-size: 2rem; margin-bottom: .75rem;">📸</div>
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: .5rem;">The Solution</h3>
+          <p style="font-size: 14px; color: var(--text-2); line-height: 1.7;">BharatDrishti mobilises field agents, NGO volunteers, and individual citizens to capture 1,000 geo-tagged, described images per village. Every submission is reviewed, verified, and packaged into training-ready datasets.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 2rem;">
+      <h2 class="section-title">Why This Matters</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div style="font-size: 1.6rem; margin-bottom: .55rem;">🇮🇳</div>
+          <h3 style="font-size: 15px; font-weight: 800; color: var(--navy-deep); margin-bottom: .35rem;">India-Relevant Data</h3>
+          <p style="font-size: 13px; color: var(--text-2); line-height: 1.65;">The dataset focuses on visual realities that mainstream global training sets often miss.</p>
+        </div>
+        <div class="card">
+          <div style="font-size: 1.6rem; margin-bottom: .55rem;">✅</div>
+          <h3 style="font-size: 15px; font-weight: 800; color: var(--navy-deep); margin-bottom: .35rem;">Human-Verified Quality</h3>
+          <p style="font-size: 13px; color: var(--text-2); line-height: 1.65;">Every submission is checked by reviewers so quality, caption richness, and location fidelity remain trustworthy.</p>
+        </div>
+        <div class="card">
+          <div style="font-size: 1.6rem; margin-bottom: .55rem;">📡</div>
+          <h3 style="font-size: 15px; font-weight: 800; color: var(--navy-deep); margin-bottom: .35rem;">Scalable Collection Network</h3>
+          <p style="font-size: 13px; color: var(--text-2); line-height: 1.65;">The flow is built for rural contribution at scale, including multilingual use and low-connectivity operation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 2rem;">
+      <h2 class="section-title">Entry Flow Overview</h2>
+      <div class="card" style="padding: 0; overflow: hidden;">
+        <div style="padding: 1.25rem 1.5rem; background: linear-gradient(135deg, var(--navy) 0%, #183F77 100%); color: white;">
+          <div style="font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: rgba(255,255,255,0.65); margin-bottom: .45rem;">New First-Time Experience</div>
+          <div style="font-size: 1.5rem; font-weight: 800; margin-bottom: .35rem;">Problem → Solution → Choose Journey → OTP → Routed User Flow</div>
+          <div style="font-size: 13px; color: rgba(255,255,255,0.78); line-height: 1.7;">The overview now matches the phone experience: users first understand why BharatDrishti exists, then choose whether they are contributing data or reviewing it.</div>
+        </div>
+
+        <div style="padding: 1.5rem;">
+          <div class="flow-row" style="justify-content: space-between; margin-bottom: 1.5rem;">
+            <div class="flow-box highlight" style="min-width: 150px;">Explain Problem</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box highlight" style="min-width: 150px;">Show Solution</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-decision" style="min-width: 180px;">Choose User Journey</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-box highlight" style="min-width: 130px;">OTP Verify</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-decision" style="min-width: 170px;">Route by Role</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-bottom: 2rem;">
+      <h2 class="section-title">Edge Case Solutions</h2>
+      <div class="grid-4">
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 1.8rem; margin-bottom: .5rem;">📶</div>
+          <h4 style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: .4rem;">No Connectivity</h4>
+          <p style="font-size: 12px; color: var(--text-2);">Drafts auto-saved locally. Background sync when internet returns.</p>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 1.8rem; margin-bottom: .5rem;">📍</div>
+          <h4 style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: .4rem;">Wrong Location</h4>
+          <p style="font-size: 12px; color: var(--text-2);">GPS override with manual confirmation. Admin can reassign post-submission.</p>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 1.8rem; margin-bottom: .5rem;">✍️</div>
+          <h4 style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: .4rem;">Short Description</h4>
+          <p style="font-size: 12px; color: var(--text-2);">Inline nudge enforces 10-word minimum. Voice-to-text lowers barrier.</p>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div style="font-size: 1.8rem; margin-bottom: .5rem;">🖼️</div>
+          <h4 style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: .4rem;">Low Quality Image</h4>
+          <p style="font-size: 12px; color: var(--text-2);">Laplacian blur detection. NSFW on-device screen. Perceptual hash dedup.</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="section-title">Key Success Metrics (Year 1)</h2>
+      <div class="grid-4">
+        <div class="kpi"><div class="kpi-num">800</div><div class="kpi-label">Districts Covered</div><div class="kpi-change">↑ 100% coverage goal</div></div>
+        <div class="kpi"><div class="kpi-num">85%+</div><div class="kpi-label">Approval Rate</div><div class="kpi-change">↑ Quality threshold</div></div>
+        <div class="kpi"><div class="kpi-num">10M</div><div class="kpi-label">Verified Pairs</div><div class="kpi-change">↑ Year-1 target</div></div>
+        <div class="kpi"><div class="kpi-num">&lt;48h</div><div class="kpi-label">Review Turnaround</div><div class="kpi-change">↓ Latency goal</div></div>
+      </div>
+    </div>
+
+    <div class="scope-footer">
+      <h3>Prototype Scope</h3>
+      <p>This interactive preview covers onboarding, role selection, OTP verification, contributor submission flow, admin reviewer access, dashboard views, user flows, feature roadmap, and success targets. Screens use representative sample data for demonstration.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTRIBUTOR APP PANEL -->
+<div id="panel-contributor" class="panel">
+  <div style="background: linear-gradient(135deg, var(--navy-deep), var(--navy)); padding: 1rem 2rem; color: rgba(255,255,255,0.78); font-size: 13px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+    <span>📱 Role-Based Entry Flow — 375px mobile viewport</span>
+    <span class="mini-note" style="background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.12);">Demo Mode</span>
+    <span style="margin-left: auto; font-size: 12px;">Problem → Solution → Journey → OTP → Routed experience</span>
+  </div>
+
+  <div style="background: rgba(255,255,255,0.72); border-bottom: 1px solid var(--border); padding: .95rem 2rem; color: var(--text-2); font-size: 13px;">
+    Choose <strong>Contributor</strong> or <strong>Admin Reviewer</strong>, verify with OTP, and explore the corresponding product journey.
+  </div>
+
+  <div class="page">
+    <div class="device-wrap">
+      <div class="device">
+        <div class="device-notch"></div>
+        <div class="device-inner">
+          <div class="screen active" id="s1">
+            <div style="background: radial-gradient(circle at top, rgba(255,255,255,0.14), transparent 42%), linear-gradient(160deg, #0F3460 0%, #183F77 58%, #0A2749 100%); min-height: 100%; padding: 1.25rem; color: white;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem;">
+                <div>
+                  <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.55);">BharatDrishti</div>
+                  <div style="font-size: 1.45rem; font-weight: 800; color: #FFD9C9;">Teaching AI to see India</div>
+                </div>
+                <div style="font-size: 2rem;">🇮🇳</div>
+              </div>
+
+              <div class="onboard-card" style="margin-bottom: 12px;">
+                <div class="journey-chip" style="background: rgba(255,107,53,0.16); color: #FFD4C1; margin-bottom: .7rem;">Problem We Are Solving</div>
+                <div style="font-size: 1.1rem; font-weight: 700; margin-bottom: .45rem;">India is underrepresented in AI image datasets.</div>
+                <p style="font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.76);">Village life, local markets, festivals, farming tools, and regional living spaces are often missing from training data. That makes AI systems less useful for India.</p>
+              </div>
+
+              <div class="onboard-card" style="margin-bottom: 12px;">
+                <div class="journey-chip" style="background: rgba(34,197,94,0.14); color: #CBF6D7; margin-bottom: .7rem;">Our Solution</div>
+                <div style="font-size: 1.1rem; font-weight: 700; margin-bottom: .45rem;">Build a verified visual dataset from the ground up.</div>
+                <p style="font-size: 13px; line-height: 1.65; color: rgba(255,255,255,0.76);">Contributors collect geo-tagged photos and descriptions from villages. Admin reviewers validate quality, location, and captions before the data enters the training pipeline.</p>
+              </div>
+
+              <div class="grid-2" style="gap: 10px; margin-bottom: 12px;">
+                <div class="mini-stat"><strong>640K+</strong><span>Villages</span></div>
+                <div class="mini-stat"><strong>10M+</strong><span>Year-1 pairs</span></div>
+              </div>
+
+              <div style="font-size: 11px; color: rgba(255,255,255,0.55); margin-bottom: .75rem; text-transform: uppercase; letter-spacing: .8px;">Choose your language</div>
+              <div class="lang-grid" style="margin-bottom: 1rem;">
+                <div class="lang-item sel" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;" onclick="selectLang(this)">English</div>
+                <div class="lang-item" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;" onclick="selectLang(this)">हिंदी</div>
+                <div class="lang-item" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;" onclick="selectLang(this)">தமிழ்</div>
+                <div class="lang-item" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;" onclick="selectLang(this)">বাংলা</div>
+              </div>
+
+              <button class="mob-btn" onclick="goScreen('journey')">Choose Journey →</button>
+            </div>
+          </div>
+
+          <div class="screen" id="s2">
+            <div class="screen-content">
+              <div class="mob-header">
+                <div class="back" onclick="goScreen('intro')">←</div>
+                <h3>Select User Journey</h3>
+              </div>
+              <div class="mob-body">
+                <div style="font-size: 1.4rem; font-weight: 800; color: var(--navy); margin-bottom: .35rem;">Who are you signing in as?</div>
+                <div style="font-size: 13px; color: var(--text-3); margin-bottom: 1rem;">Choose the journey first, then we’ll verify identity with OTP and route you correctly.</div>
+
+                <div class="journey-card selected" id="journey-contributor" onclick="selectJourney('contributor')" style="margin-bottom: 12px;">
+                  <div class="journey-chip" style="background: var(--saffron-light); color: var(--saffron-dark); margin-bottom: .7rem;">Contributor</div>
+                  <div style="font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: .3rem;">Capture village photos and add local context</div>
+                  <p style="font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: .65rem;">For field agents, NGO volunteers, and citizens contributing image + description pairs from the ground.</p>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--text-3);">
+                    <span class="journey-chip" style="background: var(--bg); color: var(--text-2);">Camera + Gallery</span>
+                    <span class="journey-chip" style="background: var(--bg); color: var(--text-2);">Voice-to-Text</span>
+                    <span class="journey-chip" style="background: var(--bg); color: var(--text-2);">Offline Sync</span>
+                  </div>
+                </div>
+
+                <div class="journey-card" id="journey-admin" onclick="selectJourney('admin')" style="margin-bottom: 16px;">
+                  <div class="journey-chip" style="background: var(--navy-light); color: var(--navy); margin-bottom: .7rem;">Admin Reviewer</div>
+                  <div style="font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: .3rem;">Review submissions and manage dataset quality</div>
+                  <p style="font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: .65rem;">For internal reviewers validating relevance, image quality, caption richness, and district coverage.</p>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--text-3);">
+                    <span class="journey-chip" style="background: var(--bg); color: var(--text-2);">Review Queue</span>
+                    <span class="journey-chip" style="background: var(--bg); color: var(--text-2);">Coverage Dashboard</span>
+                    <span class="journey-chip" style="background: var(--bg); color: var(--text-2);">Export Tools</span>
+                  </div>
+                </div>
+
+                <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: .85rem 1rem; margin-bottom: 16px;">
+                  <div class="mob-label" style="margin-bottom: .3rem;">Selected Journey</div>
+                  <div id="selectedRoleLabel" style="font-size: 14px; font-weight: 700; color: var(--navy);">Contributor</div>
+                </div>
+
+                <button class="mob-btn" onclick="goScreen('login')">Continue with OTP →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="s3">
+            <div class="screen-content">
+              <div class="mob-header">
+                <div class="back" onclick="goScreen('journey')">←</div>
+                <h3>Sign In with OTP</h3>
+              </div>
+              <div class="mob-body">
+                <div class="journey-chip" id="loginRoleChip" style="background: var(--saffron-light); color: var(--saffron-dark); margin-bottom: .9rem;">Contributor</div>
+                <div style="font-size: 1.35rem; font-weight: 800; color: var(--navy); margin-bottom: .35rem;">Enter your mobile number</div>
+                <div style="font-size: 13px; color: var(--text-3); margin-bottom: 1rem;">We’ll send a secure OTP and continue you into the correct flow.</div>
+
+                <div style="background: var(--navy-light); border-radius: 14px; padding: .85rem 1rem; margin-bottom: 16px;">
+                  <div style="font-size: 11px; color: var(--navy); font-weight: 700; text-transform: uppercase; letter-spacing: .5px;">Journey routing</div>
+                  <div style="font-size: 13px; color: var(--text-2); margin-top: 4px;">After verification, <strong id="loginRoleLabel">Contributor</strong> users go to contribution tasks and <strong>Admin Reviewer</strong> users go to review tools.</div>
+                </div>
+
+                <div class="mb-20">
+                  <div class="mob-label">Mobile Number</div>
+                  <div style="display: flex; gap: 8px;">
+                    <div style="padding: .75rem; border: 1.5px solid var(--border); border-radius: 12px; font-size: 15px; width: 64px; text-align: center; color: var(--navy); font-weight: 600;">+91</div>
+                    <input class="mob-input" type="tel" placeholder="9876543210" value="9876543210" style="flex: 1;">
+                  </div>
+                </div>
+
+                <button class="mob-btn mb-12" onclick="goScreen('otp')">Send OTP</button>
+                <button class="mob-btn secondary" onclick="goScreen('journey')">Change Journey</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="s4">
+            <div class="screen-content">
+              <div style="padding: 1.5rem; text-align: center;">
+                <div style="font-size: 3rem; margin-bottom: .5rem;">📲</div>
+                <div style="font-size: 1.3rem; font-weight: 700; color: var(--navy);">Verify OTP</div>
+                <div style="font-size: 13px; color: var(--text-3); margin-top: 4px;">Sent to +91 98765 43210</div>
+                <div id="otpRoleLabel" class="journey-chip" style="background: var(--navy-light); color: var(--navy); margin-top: .9rem;">Contributor access</div>
+              </div>
+              <div class="mob-body">
+                <div class="otp-row">
+                  <input class="otp-box" maxlength="1" value="4">
+                  <input class="otp-box" maxlength="1" value="2">
+                  <input class="otp-box" maxlength="1" value="8">
+                  <input class="otp-box" maxlength="1" value="1">
+                  <input class="otp-box" maxlength="1" value="6">
+                  <input class="otp-box" maxlength="1" value="9">
+                </div>
+                <div style="text-align: center; font-size: 13px; color: var(--text-3); margin: 1rem 0;">Resend in 00:42</div>
+                <button class="mob-btn mb-12" onclick="continueAfterOtp()">Verify &amp; Continue →</button>
+                <button class="mob-btn secondary" onclick="goScreen('login')">Back to Mobile Number</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="s5">
+            <div class="screen-content">
+              <div class="mob-header">
+                <div class="back" onclick="goScreen('otp')">←</div>
+                <h3>Confirm Location</h3>
+              </div>
+              <div class="mob-body">
+                <div class="journey-chip" style="background: var(--saffron-light); color: var(--saffron-dark); margin-bottom: .8rem;">Contributor Journey</div>
+                <div class="loc-badge">
+                  <span class="pin">📍</span>
+                  <div>
+                    <div class="loc-text">Muzaffarpur, Bihar</div>
+                    <div class="loc-sub">GPS detected · Accuracy: 12m</div>
+                  </div>
+                  <span class="edit">Edit</span>
+                </div>
+                <div class="mb-20">
+                  <div class="mob-label">State</div>
+                  <select class="mob-select"><option>Bihar</option><option>Uttar Pradesh</option><option>Rajasthan</option></select>
+                </div>
+                <div class="mb-20">
+                  <div class="mob-label">District</div>
+                  <select class="mob-select"><option>Muzaffarpur</option><option>Patna</option><option>Gaya</option></select>
+                </div>
+                <div class="mb-20">
+                  <div class="mob-label">Village / Block</div>
+                  <input class="mob-input" placeholder="Search village name..." value="Kataiya Tola">
+                </div>
+                <div style="background: var(--amber-light); border-radius: 10px; padding: .75rem; font-size: 12px; color: #92400E; margin-bottom: 16px;">
+                  ⚠️ Please confirm your location. It will be locked for this session.
+                </div>
+                <button class="mob-btn" onclick="goScreen('capture')">Confirm Location →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="s6">
+            <div class="screen-content">
+              <div class="mob-header">
+                <div class="back" onclick="goScreen('location')">←</div>
+                <h3>Capture Photo</h3>
+              </div>
+              <div class="mob-body">
+                <div class="camera-view">
+                  <div class="camera-corner tl"></div>
+                  <div class="camera-corner tr"></div>
+                  <div class="camera-corner bl"></div>
+                  <div class="camera-corner br"></div>
+                  <span style="font-size: 3rem; opacity: .3;">📷</span>
+                </div>
+                <div class="quality-check">
+                  <span>✅</span> Good lighting · Resolution OK
+                </div>
+                <div class="shutter" onclick="goScreen('photoReady')">
+                  <div style="width: 40px; height: 40px; border-radius: 50%; background: white;"></div>
+                </div>
+                <div style="text-align: center; margin: 12px 0; color: var(--text-3); font-size: 13px;">— or —</div>
+                <button class="mob-btn outline" onclick="goScreen('photoReady')">Upload from Gallery</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="s6b">
+            <div class="screen-content">
+              <div class="mob-header">
+                <div class="back" onclick="goScreen('capture')">←</div>
+                <h3>Photo Ready</h3>
+              </div>
+              <div class="mob-body">
+                <div style="background: linear-gradient(135deg, #F0E8D8, #D8E8F0); border-radius: 16px; height: 200px; display: flex; align-items: center; justify-content: center; font-size: 4rem; margin-bottom: 12px;">🌾</div>
+                <div class="quality-check">✅ Image quality: Good · 2.3MB · 1920×1440px</div>
+                <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                  <button class="mob-btn secondary" style="flex: 1;" onclick="goScreen('capture')">Retake</button>
+                  <button class="mob-btn" style="flex: 1;" onclick="goScreen('describe')">Use Photo →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="s7">
+            <div class="screen-content">
+              <div class="mob-header">
+                <div class="back" onclick="goScreen('photoReady')">←</div>
+                <h3>Add Description</h3>
+              </div>
+              <div class="mob-body">
+                <div style="background: linear-gradient(135deg, #F0E8D8, #D8E8F0); border-radius: 12px; height: 120px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin-bottom: 12px;">🌾</div>
+                <div style="background: var(--navy-light); border-radius: 10px; padding: .625rem .875rem; font-size: 12px; color: var(--navy); margin-bottom: 12px;">
+                  💡 What is happening in this photo? Where is this? What makes it special?
+                </div>
+                <div class="voice-btn" onclick="toggleVoice()">
+                  <span id="voiceIcon">🎙️</span> <span id="voiceText">Tap to speak</span>
+                </div>
+                <div class="mob-label">Description</div>
+                <textarea class="desc-area" id="descArea" placeholder="Describe what you see..." oninput="updateWordCount()">Wheat fields at the edge of Kataiya Tola village in Muzaffarpur, Bihar. Farmers are preparing for the Rabi harvest season. The traditional handpump in the background is the main water source for the village.</textarea>
+                <div class="word-count"><span id="wordCount">32</span> / 150 words (min. 10)</div>
+                <div style="height: 12px;"></div>
+                <button class="mob-btn" onclick="goScreen('submit')">Next: Review →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="s8">
+            <div class="screen-content">
+              <div class="mob-header">
+                <div class="back" onclick="goScreen('describe')">←</div>
+                <h3>Review &amp; Submit</h3>
+              </div>
+              <div class="mob-body">
+                <div style="background: linear-gradient(135deg, #F0E8D8, #D8E8F0); border-radius: 12px; height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3rem; margin-bottom: 12px;">🌾</div>
+                <div class="loc-badge" style="margin-bottom: 12px;">
+                  <span>📍</span>
+                  <div><div class="loc-text">Muzaffarpur, Bihar</div><div class="loc-sub">Kataiya Tola Village</div></div>
+                </div>
+                <div style="background: var(--bg); border-radius: 10px; padding: .75rem; font-size: 13px; color: var(--text-2); line-height: 1.6; margin-bottom: 12px; border: 1px solid var(--border);">
+                  "Wheat fields at the edge of Kataiya Tola village in Muzaffarpur, Bihar. Farmers are preparing for the Rabi harvest season..."
+                </div>
+                <div class="offline-banner" style="margin-bottom: 12px;">
+                  <div class="offline-icon">📶</div>
+                  <span>Weak signal detected. Photo saved and queued for sync.</span>
+                  <span class="sync-badge">QUEUED</span>
+                </div>
+                <button class="mob-btn" onclick="goScreen('success')">Submit Contribution ✓</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="s9">
+            <div class="screen-content" style="text-align: center;">
+              <div class="success-icon">✅</div>
+              <div class="contrib-count">47</div>
+              <div class="contrib-label">Total contributions this month</div>
+              <div style="padding: 0 1.25rem;">
+                <div class="mob-label" style="text-align: left; margin-bottom: .4rem;">Village Progress — Kataiya Tola</div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); margin-bottom: 4px;"><span>273 images</span><span>1,000 target</span></div>
+                <div class="prog-bar mb-20"><div class="prog-fill" style="width: 27%;"></div></div>
+                <div style="background: var(--navy-light); border-radius: 12px; padding: .875rem; margin-bottom: 12px; text-align: left;">
+                  <div style="font-size: 12px; color: var(--navy); font-weight: 700; margin-bottom: 4px;">🎉 District Milestone!</div>
+                  <div style="font-size: 12px; color: var(--text-2);">Muzaffarpur is now 31% towards its coverage goal. Keep going!</div>
+                </div>
+                <button class="mob-btn mb-12" onclick="goScreen('capture')">Add Another Photo</button>
+                <button class="mob-btn secondary">Share Your Badge</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="screen" id="s10">
+            <div class="screen-content">
+              <div class="mob-header">
+                <div class="back" onclick="goScreen('otp')">←</div>
+                <h3>Reviewer Access</h3>
+              </div>
+              <div class="mob-body">
+                <div style="background: linear-gradient(135deg, var(--navy), #183F77); border-radius: 18px; padding: 1.1rem; color: white; margin-bottom: 16px;">
+                  <div class="journey-chip" style="background: rgba(255,255,255,0.14); color: white; margin-bottom: .8rem;">Admin Reviewer</div>
+                  <div style="font-size: 1.15rem; font-weight: 800; margin-bottom: .35rem;">OTP verified successfully</div>
+                  <div style="font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6;">You’re now routed to the review workspace with pending queue, coverage monitoring, and export controls.</div>
+                </div>
+
+                <div style="background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 1rem; margin-bottom: 16px;">
+                  <div class="mob-label">What happens next</div>
+                  <div style="font-size: 13px; color: var(--text-2); line-height: 1.7;">
+                    1. Review pending image-caption submissions.
+                    <br>2. Approve, reject, or flag with reason codes.
+                    <br>3. Track district coverage and export verified batches.
+                  </div>
+                </div>
+
+                <button class="mob-btn mb-12" onclick="openAdminJourney()">Open Admin Reviewer Dashboard →</button>
+                <button class="mob-btn secondary" onclick="showPanel('overview')">Back to Overview</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-dots" style="background: #111; border-radius: 0 0 30px 30px; padding: .5rem;">
+          <div class="dot active" id="d1"></div>
+          <div class="dot" id="d2"></div>
+          <div class="dot" id="d3"></div>
+          <div class="dot" id="d4"></div>
+          <div class="dot" id="d5"></div>
+          <div class="dot" id="d6"></div>
+          <div class="dot" id="d7"></div>
+          <div class="dot" id="d8"></div>
+        </div>
+      </div>
+
+      <div class="flow-info">
+        <h2 class="section-title">Entry Flow</h2>
+        <div class="flow-step">
+          <div class="step-num">1</div>
+          <div class="step-body"><h4>Problem + Solution Framing</h4><p>The first screen clearly explains why BharatDrishti exists and how contributors plus reviewers solve the training-data gap together.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">2</div>
+          <div class="step-body"><h4>Journey Selection</h4><p>Users choose between <strong>Contributor</strong> and <strong>Admin Reviewer</strong> before authentication, so the app knows which experience to load next.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">3</div>
+          <div class="step-body"><h4>OTP Authentication</h4><p>A single mobile-number flow handles both roles. OTP verification is the shared trust checkpoint before routing the user.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">4</div>
+          <div class="step-body"><h4>Contributor Route</h4><p>Contributors go to location confirmation, then camera, description, review, and offline-safe submission.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">5</div>
+          <div class="step-body"><h4>Admin Route</h4><p>Admin Reviewers land on a routed access screen that opens the review queue and dashboard instead of the contributor capture flow.</p></div>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">6</div>
+          <div class="step-body"><h4>Clear Branching Logic</h4><p>The prototype now demonstrates the exact fork you wanted: same OTP gate, different post-login journeys.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD PANEL -->
+<div id="panel-admin" class="panel">
+  <div style="display: flex; height: calc(100vh - 56px);">
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar" style="position: relative; height: auto; flex-shrink: 0;">
+      <div class="sidebar-logo">🇮🇳 BharatDrishti</div>
+      <div style="font-size: 10px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem;">Admin Panel</div>
+      <nav class="sidebar-nav">
+        <div class="sidebar-item active" onclick="setAdminTab('overview')"><span class="icon">📊</span> Overview</div>
+        <div class="sidebar-item" onclick="setAdminTab('queue')"><span class="icon">🖼️</span> Review Queue <span style="background: var(--crimson); color: white; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 10px; margin-left: auto;">48</span></div>
+        <div class="sidebar-item" onclick="setAdminTab('coverage')"><span class="icon">🗺️</span> Coverage Map</div>
+        <div class="sidebar-item" onclick="setAdminTab('contributors')"><span class="icon">👥</span> Contributors</div>
+        <div class="sidebar-item" onclick="setAdminTab('export')"><span class="icon">📤</span> Export</div>
+      </nav>
+      <div style="position: absolute; bottom: 1.5rem; left: 1rem; right: 1rem;">
+        <div style="font-size: 11px; color: rgba(255,255,255,0.3);">Logged in as</div>
+        <div style="font-size: 13px; color: white; font-weight: 600;">Priya Sharma</div>
+        <div style="font-size: 11px; color: rgba(255,255,255,0.4);">Senior Reviewer</div>
+      </div>
+    </div>
+
+    <!-- MAIN AREA -->
+    <div style="flex: 1; overflow-y: auto;">
+
+      <!-- ADMIN: OVERVIEW -->
+      <div id="admin-overview" class="admin-sub">
+        <div class="filter-bar">
+          <select class="filter-select"><option>All States</option><option>Bihar</option><option>UP</option><option>Rajasthan</option></select>
+          <select class="filter-select"><option>All Districts</option></select>
+          <select class="filter-select"><option>Last 30 Days</option><option>Last 7 Days</option><option>All Time</option></select>
+          <div style="margin-left: auto; font-size: 13px; color: var(--text-3);">Last updated: Today 09:42 AM</div>
+        </div>
+
+        <div style="padding: 1.5rem;">
+          <!-- KPI ROW -->
+          <div class="grid-4" style="margin-bottom: 1.5rem;">
+            <div class="kpi"><div class="kpi-num" style="color: var(--navy);">1,24,892</div><div class="kpi-label">Total Submissions</div><div class="kpi-change">↑ +2,341 today</div></div>
+            <div class="kpi"><div class="kpi-num" style="color: var(--green);">98,241</div><div class="kpi-label">Approved</div><div class="kpi-change">↑ 78.7% rate</div></div>
+            <div class="kpi"><div class="kpi-num" style="color: var(--amber);">18,943</div><div class="kpi-label">Pending Review</div><div class="kpi-change">← 48 hrs SLA</div></div>
+            <div class="kpi"><div class="kpi-num" style="color: var(--crimson);">7,708</div><div class="kpi-label">Rejected</div><div class="kpi-change">↓ 6.2% rejection</div></div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 1.5rem;">
+            <!-- INDIA MAP PLACEHOLDER -->
+            <div class="card">
+              <div style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">District Coverage Map</div>
+              <div style="background: #EEF4FF; border-radius: 12px; padding: 1rem; min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative;">
+                <!-- SIMPLIFIED INDIA MAP SVG -->
+                <svg viewBox="0 0 300 380" width="220" style="opacity: 0.9;">
+                  <!-- Simplified India shape -->
+                  <path d="M150,20 L200,30 L240,60 L260,100 L280,140 L270,180 L260,210 L240,240 L210,270 L190,300 L170,330 L150,360 L130,330 L110,300 L90,270 L60,240 L40,210 L30,180 L20,140 L40,100 L60,60 L100,30 Z" fill="#E8EEF7" stroke="#CDD6E8" stroke-width="2"/>
+                  <!-- District dots colored by coverage -->
+                  <circle cx="150" cy="120" r="12" fill="#2D6A4F" opacity=".8"/><text x="150" y="124" text-anchor="middle" font-size="7" fill="white">Delhi</text>
+                  <circle cx="120" cy="160" r="10" fill="#F59E0B" opacity=".8"/><text x="120" y="164" text-anchor="middle" font-size="6" fill="white">Raj</text>
+                  <circle cx="185" cy="155" r="10" fill="#2D6A4F" opacity=".8"/><text x="185" y="159" text-anchor="middle" font-size="6" fill="white">Bihar</text>
+                  <circle cx="160" cy="200" r="11" fill="#F59E0B" opacity=".8"/><text x="160" y="204" text-anchor="middle" font-size="6" fill="white">MP</text>
+                  <circle cx="135" cy="235" r="10" fill="#E94560" opacity=".8"/><text x="135" y="239" text-anchor="middle" font-size="6" fill="white">MH</text>
+                  <circle cx="185" cy="230" r="9" fill="#F59E0B" opacity=".8"/><text x="185" y="234" text-anchor="middle" font-size="6" fill="white">Odisha</text>
+                  <circle cx="155" cy="275" r="9" fill="#E94560" opacity=".8"/><text x="155" y="279" text-anchor="middle" font-size="6" fill="white">AP</text>
+                  <circle cx="140" cy="310" r="8" fill="#E94560" opacity=".8"/><text x="140" y="314" text-anchor="middle" font-size="6" fill="white">TN</text>
+                  <circle cx="100" cy="200" r="9" fill="#E94560" opacity=".8"/><text x="100" y="204" text-anchor="middle" font-size="6" fill="white">Guj</text>
+                  <circle cx="195" cy="185" r="8" fill="#F59E0B" opacity=".8"/><text x="195" y="189" text-anchor="middle" font-size="6" fill="white">WB</text>
+                </svg>
+                <div style="position: absolute; bottom: 12px; right: 12px; display: flex; flex-direction: column; gap: 6px;">
+                  <div style="display: flex; align-items: center; gap: 6px; font-size: 11px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #2D6A4F;"></div> 75–100%</div>
+                  <div style="display: flex; align-items: center; gap: 6px; font-size: 11px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #F59E0B;"></div> 25–75%</div>
+                  <div style="display: flex; align-items: center; gap: 6px; font-size: 11px;"><div style="width: 12px; height: 12px; border-radius: 3px; background: #E94560;"></div> 0–25%</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOP DISTRICTS -->
+            <div class="card">
+              <div style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">Top Performing Districts</div>
+              <table class="cov-table">
+                <tr><th>District</th><th>State</th><th>Progress</th><th>Images</th></tr>
+                <tr>
+                  <td><strong>Muzaffarpur</strong></td><td style="color: var(--text-3);">Bihar</td>
+                  <td><div class="bar-mini"><div class="bar-mini-fill" style="width: 73%; background: var(--green);"></div></div></td>
+                  <td><span class="target-pill">73%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Jaipur</strong></td><td style="color: var(--text-3);">Rajasthan</td>
+                  <td><div class="bar-mini"><div class="bar-mini-fill" style="width: 61%; background: var(--green);"></div></div></td>
+                  <td><span class="target-pill">61%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Varanasi</strong></td><td style="color: var(--text-3);">UP</td>
+                  <td><div class="bar-mini"><div class="bar-mini-fill" style="width: 58%; background: var(--amber);"></div></div></td>
+                  <td><span class="target-pill" style="background: var(--amber-light); color: #92400E;">58%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Madurai</strong></td><td style="color: var(--text-3);">Tamil Nadu</td>
+                  <td><div class="bar-mini"><div class="bar-mini-fill" style="width: 44%; background: var(--amber);"></div></div></td>
+                  <td><span class="target-pill" style="background: var(--amber-light); color: #92400E;">44%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Purulia</strong></td><td style="color: var(--text-3);">West Bengal</td>
+                  <td><div class="bar-mini"><div class="bar-mini-fill" style="width: 18%; background: var(--crimson);"></div></div></td>
+                  <td><span class="target-pill" style="background: #FEE2E2; color: #991B1B;">18%</span></td>
+                </tr>
+              </table>
+            </div>
+          </div>
+
+          <!-- SUBMISSION TREND -->
+          <div class="card">
+            <div style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">Daily Submissions (Last 14 Days)</div>
+            <div style="display: flex; align-items: flex-end; gap: 6px; height: 80px; padding: 0 4px;">
+              <div id="chartBars"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN: REVIEW QUEUE -->
+      <div id="admin-queue" class="admin-sub" style="display: none;">
+        <div class="filter-bar">
+          <select class="filter-select"><option>All Status</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Flagged</option></select>
+          <select class="filter-select"><option>All Districts</option><option>Muzaffarpur</option><option>Jaipur</option><option>Varanasi</option></select>
+          <select class="filter-select"><option>All Contributors</option><option>Field Agents</option><option>NGO Partners</option><option>Individual</option></select>
+          <input class="filter-search" placeholder="Search captions...">
+          <button class="action-btn primary">Export Selected</button>
+        </div>
+
+        <div style="padding: 1.5rem;">
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 16px; font-weight: 700; color: var(--navy);">Pending Review</h3>
+            <span style="background: var(--crimson); color: white; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 100px;">48 items</span>
+            <span style="font-size: 12px; color: var(--text-3); margin-left: auto;">Shortcuts: A = Approve, R = Reject, F = Flag</span>
+          </div>
+
+          <div class="img-grid">
+            <div class="img-card" onclick="openModal('wheat')">
+              <div class="img-thumb">🌾</div>
+              <div class="img-meta">
+                <div class="img-district">Muzaffarpur, Bihar</div>
+                <div class="img-caption">Wheat fields at the edge of Kataiya Tola village. Farmers preparing for Rabi harvest season.</div>
+                <div class="img-footer">
+                  <span class="status-badge pending">Pending</span>
+                  <span style="font-size: 11px; color: var(--text-3); margin-left: auto;">2h ago</span>
+                </div>
+              </div>
+            </div>
+            <div class="img-card" onclick="openModal('temple')">
+              <div class="img-thumb">🛕</div>
+              <div class="img-meta">
+                <div class="img-district">Jaipur, Rajasthan</div>
+                <div class="img-caption">Local Shiv temple decorated with marigold flowers during Sawan festival near Sanganer.</div>
+                <div class="img-footer">
+                  <span class="status-badge pending">Pending</span>
+                  <span style="font-size: 11px; color: var(--text-3); margin-left: auto;">4h ago</span>
+                </div>
+              </div>
+            </div>
+            <div class="img-card">
+              <div class="img-thumb">🎪</div>
+              <div class="img-meta">
+                <div class="img-district">Kolkata, West Bengal</div>
+                <div class="img-caption">Durga Puja pandal construction underway in North Kolkata neighbourhood.</div>
+                <div class="img-footer">
+                  <span class="status-badge approved">Approved</span>
+                  <span style="font-size: 11px; color: var(--text-3); margin-left: auto;">1d ago</span>
+                </div>
+              </div>
+            </div>
+            <div class="img-card">
+              <div class="img-thumb">🐄</div>
+              <div class="img-meta">
+                <div class="img-district">Varanasi, UP</div>
+                <div class="img-caption">Sacred cow resting near the ghats of the Ganga river at dawn.</div>
+                <div class="img-footer">
+                  <span class="status-badge approved">Approved</span>
+                  <span style="font-size: 11px; color: var(--text-3); margin-left: auto;">1d ago</span>
+                </div>
+              </div>
+            </div>
+            <div class="img-card">
+              <div class="img-thumb">🏚️</div>
+              <div class="img-meta">
+                <div class="img-district">Purulia, West Bengal</div>
+                <div class="img-caption">ok</div>
+                <div class="img-footer">
+                  <span class="status-badge rejected">Rejected</span>
+                  <span style="font-size: 11px; color: var(--text-3); margin-left: auto;">2d ago</span>
+                </div>
+              </div>
+            </div>
+            <div class="img-card" onclick="openModal('market')">
+              <div class="img-thumb">🛒</div>
+              <div class="img-meta">
+                <div class="img-district">Madurai, Tamil Nadu</div>
+                <div class="img-caption">Weekly haat bazaar in rural Tamil Nadu. Vendors selling fresh vegetables and handmade crafts.</div>
+                <div class="img-footer">
+                  <span class="status-badge pending">Pending</span>
+                  <span style="font-size: 11px; color: var(--text-3); margin-left: auto;">3h ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN: COVERAGE -->
+      <div id="admin-coverage" class="admin-sub" style="display: none;">
+        <div style="padding: 1.5rem;">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 1.5rem;">District Coverage Report</h3>
+          <table class="cov-table" style="background: white; border-radius: 12px; overflow: hidden;">
+            <tr>
+              <th>District</th><th>State</th><th>Villages</th><th>Images</th><th>% Complete</th><th>Status</th>
+            </tr>
+            <tr><td>Muzaffarpur</td><td>Bihar</td><td>2,180</td><td>730,800</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:73%; background: var(--green);"></div></div> 73%</td><td><span class="status-badge approved">On Track</span></td></tr>
+            <tr><td>Jaipur</td><td>Rajasthan</td><td>3,400</td><td>612,000</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:61%; background: var(--green);"></div></div> 61%</td><td><span class="status-badge approved">On Track</span></td></tr>
+            <tr><td>Varanasi</td><td>Uttar Pradesh</td><td>1,050</td><td>462,000</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:58%; background: var(--amber);"></div></div> 58%</td><td><span class="status-badge pending">Active</span></td></tr>
+            <tr><td>Purulia</td><td>West Bengal</td><td>1,480</td><td>212,000</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:18%; background: var(--crimson);"></div></div> 18%</td><td><span class="status-badge rejected">Needs Push</span></td></tr>
+            <tr><td>Nandurbar</td><td>Maharashtra</td><td>1,200</td><td>96,000</td><td><div class="bar-mini"><div class="bar-mini-fill" style="width:8%; background: var(--crimson);"></div></div> 8%</td><td><span class="status-badge rejected">Needs Push</span></td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN: CONTRIBUTORS -->
+      <div id="admin-contributors" class="admin-sub" style="display: none;">
+        <div style="padding: 1.5rem;">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 1.5rem;">Top Contributors</h3>
+          <table class="cov-table" style="background: white; border-radius: 12px; overflow: hidden;">
+            <tr><th>Name</th><th>Type</th><th>District</th><th>Submissions</th><th>Approval %</th><th>Joined</th></tr>
+            <tr><td><strong>Ramesh Kumar</strong></td><td><span class="status-badge approved">Field Agent</span></td><td>Muzaffarpur</td><td>1,420</td><td>94%</td><td>Jan 2026</td></tr>
+            <tr><td><strong>Ananya Singh</strong></td><td><span class="status-badge pending">NGO Partner</span></td><td>Jaipur</td><td>987</td><td>91%</td><td>Feb 2026</td></tr>
+            <tr><td><strong>Karthik R.</strong></td><td><span class="status-badge pending">NGO Partner</span></td><td>Madurai</td><td>842</td><td>88%</td><td>Jan 2026</td></tr>
+            <tr><td><strong>Priyanka Dey</strong></td><td>Individual</td><td>Kolkata</td><td>312</td><td>82%</td><td>Mar 2026</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN: EXPORT -->
+      <div id="admin-export" class="admin-sub" style="display: none;">
+        <div style="padding: 1.5rem;">
+          <h3 style="font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 1.5rem;">Export Dataset</h3>
+          <div class="grid-3">
+            <div class="card" style="text-align: center; cursor: pointer; border: 2px solid var(--saffron);">
+              <div style="font-size: 2rem; margin-bottom: .5rem;">📄</div>
+              <h4 style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: .4rem;">COCO JSON</h4>
+              <p style="font-size: 12px; color: var(--text-3); margin-bottom: 1rem;">Standard computer vision annotation format. Compatible with CLIP, YOLO, and PyTorch.</p>
+              <button class="mob-btn" style="font-size: 13px; padding: .5rem;">Export COCO</button>
+            </div>
+            <div class="card" style="text-align: center; cursor: pointer;">
+              <div style="font-size: 2rem; margin-bottom: .5rem;">📊</div>
+              <h4 style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: .4rem;">CSV / TSV</h4>
+              <p style="font-size: 12px; color: var(--text-3); margin-bottom: 1rem;">Spreadsheet-compatible. Includes image URLs, captions, GPS, contributor, and status columns.</p>
+              <button class="mob-btn secondary" style="font-size: 13px; padding: .5rem;">Export CSV</button>
+            </div>
+            <div class="card" style="text-align: center; cursor: pointer;">
+              <div style="font-size: 2rem; margin-bottom: .5rem;">🤗</div>
+              <h4 style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: .4rem;">HuggingFace</h4>
+              <p style="font-size: 12px; color: var(--text-3); margin-bottom: 1rem;">Auto-generates dataset card and pushes to HuggingFace Hub. Ready for CLIP/GPT-4V fine-tuning.</p>
+              <button class="mob-btn secondary" style="font-size: 13px; padding: .5rem;">Push to HF Hub</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- USER FLOWS PANEL -->
+<div id="panel-flows" class="panel">
+  <div class="page">
+    <h2 class="section-title" style="margin-bottom: 1.5rem;">End-to-End User Flows</h2>
+
+    <div class="tab-bar">
+      <div class="tab active" onclick="setFlowTab('contributor-flow')">Contributor Flow</div>
+      <div class="tab" onclick="setFlowTab('admin-flow')">Admin / Review Flow</div>
+      <div class="tab" onclick="setFlowTab('edge-cases')">Edge Case Handling</div>
+    </div>
+
+    <div id="contributor-flow">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="lane-title">Onboarding</div>
+        <div class="flow-row" style="margin-bottom: 1rem;">
+          <div class="flow-box highlight">Open App</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">Select Language</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">Phone OTP / Google</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">Tutorial (3 screens)</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="lane-title">Location Confirmation</div>
+        <div class="flow-row" style="margin-bottom: 1rem;">
+          <div class="flow-box">Request GPS</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-decision">GPS available?</div>
+          <div class="flow-arrow">Yes →</div>
+          <div class="flow-box">Auto-fill State/District</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">Confirm & Lock</div>
+        </div>
+        <div class="flow-row">
+          <div style="width: 120px; text-align: center; font-size: 12px; color: var(--text-3);">No GPS →</div>
+          <div class="flow-box">Manual Dropdown Search</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">Confirm & Lock</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="lane-title">Capture & Describe</div>
+        <div class="flow-row" style="margin-bottom: 1rem;">
+          <div class="flow-box">Camera / Gallery</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-decision">Quality Check</div>
+          <div class="flow-arrow">Pass →</div>
+          <div class="flow-box">Text / Voice Desc.</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-decision">≥ 10 words?</div>
+          <div class="flow-arrow">Yes →</div>
+          <div class="flow-box highlight">Review & Submit</div>
+        </div>
+        <div class="flow-row" style="margin-top: .75rem;">
+          <div style="width: 180px; text-align: center; font-size: 12px; color: var(--text-3);">Fail → show guidance</div>
+          <div style="width: 300px;"></div>
+          <div style="text-align: center; font-size: 12px; color: var(--text-3);">No → smart nudge</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="lane-title">Submission & Sync</div>
+        <div class="flow-row">
+          <div class="flow-box highlight">Submit</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-decision">Online?</div>
+          <div class="flow-arrow">Yes →</div>
+          <div class="flow-box">Upload to Server</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">Success Screen</div>
+        </div>
+        <div class="flow-row" style="margin-top: .75rem;">
+          <div style="width: 240px;"></div>
+          <div style="font-size: 12px; color: var(--text-3);">No → save draft → auto-sync on reconnect → push notify</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin-flow" style="display: none;">
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="lane-title">Daily Review Workflow</div>
+        <div class="flow-row" style="margin-bottom: 1rem;">
+          <div class="flow-box admin-box">Login to Admin</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box admin-box">Check KPI Dashboard</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box admin-box">Open Review Queue</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box admin-box">Filter by Priority</div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div class="lane-title">Per-Submission Review</div>
+        <div class="flow-row">
+          <div class="flow-box">View Image + Caption</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box">Check GPS Coords</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-decision">Quality OK?</div>
+        </div>
+        <div style="margin-top: 12px; display: flex; gap: 2rem; margin-left: 2rem; flex-wrap: wrap;">
+          <div><div style="font-size: 12px; color: var(--green); font-weight: 600; margin-bottom: 6px;">✅ Yes → Approve (A)</div><div class="flow-box" style="border-color: var(--green); color: var(--green);">Add to Dataset</div></div>
+          <div><div style="font-size: 12px; color: var(--crimson); font-weight: 600; margin-bottom: 6px;">❌ No → Reject (R)</div><div class="flow-box" style="border-color: var(--crimson); color: var(--crimson);">Select Reason Code</div></div>
+          <div><div style="font-size: 12px; color: var(--amber); font-weight: 600; margin-bottom: 6px;">🚩 Unsure → Flag (F)</div><div class="flow-box" style="border-color: var(--amber); color: #92400E;">Escalate to Senior</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="lane-title">Export & Delivery</div>
+        <div class="flow-row">
+          <div class="flow-box admin-box">Select Batch</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box admin-box">Choose Format (COCO / CSV / HF)</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box admin-box">Schedule or Instant Export</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-box highlight">Downstream ML Pipeline</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="edge-cases" style="display: none;">
+      <div class="grid-2">
+        <div class="card">
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">📶 No / Weak Connectivity</h4>
+          <div class="flow-row" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+            <div class="flow-box" style="width: 100%; text-align: left;">Detect offline state on submit</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box highlight" style="width: 100%; text-align: left;">Save draft to IndexedDB / SQLite</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box" style="width: 100%; text-align: left;">Show banner: "Queued for sync"</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box highlight" style="width: 100%; text-align: left;">Background sync on reconnect</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box" style="width: 100%; text-align: left;">Push / SMS notification on success</div>
+          </div>
+        </div>
+        <div class="card">
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">🖼️ Low Quality Image</h4>
+          <div class="flow-row" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+            <div class="flow-box" style="width: 100%; text-align: left;">Client-side Laplacian blur check</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-decision" style="width: 100%; text-align: left;">Variance &lt; 20? → Hard block + guidance</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-decision" style="width: 100%; text-align: left;">Variance 20–50? → Soft warning, allow</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box" style="width: 100%; text-align: left;">Server: perceptual hash dedup check</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box" style="width: 100%; text-align: left;">On-device NSFW screen pre-upload</div>
+          </div>
+        </div>
+        <div class="card">
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">✍️ Short / Missing Description</h4>
+          <div class="flow-row" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+            <div class="flow-box" style="width: 100%; text-align: left;">Real-time word counter shown</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-decision" style="width: 100%; text-align: left;">&lt; 10 words → Submit button disabled</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box" style="width: 100%; text-align: left;">Inline nudge: "Tell us more!"</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box highlight" style="width: 100%; text-align: left;">Voice-to-text offered as alternative</div>
+          </div>
+        </div>
+        <div class="card">
+          <h4 style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">📍 Wrong District</h4>
+          <div class="flow-row" style="flex-direction: column; align-items: flex-start; gap: 10px;">
+            <div class="flow-box" style="width: 100%; text-align: left;">GPS-suggested district shown for review</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box highlight" style="width: 100%; text-align: left;">"Edit" button available before submit</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box" style="width: 100%; text-align: left;">Contributor corrects manually</div>
+            <div class="flow-arrow" style="transform: rotate(90deg);">↓</div>
+            <div class="flow-box" style="width: 100%; text-align: left;">Admin can reassign district post-review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METRICS PANEL -->
+<div id="panel-features" class="panel">
+  <div class="page">
+    <h2 class="section-title" style="margin-bottom: 1.5rem;">Feature Roadmap</h2>
+
+    <div class="grid-2" style="margin-bottom: 1.5rem;">
+      <div class="card">
+        <h3 style="font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">MVP Features</h3>
+        <table class="metric-table">
+          <tr><th>Feature</th><th>Status</th><th>Purpose</th></tr>
+          <tr><td>Phone OTP / Google login</td><td><span class="feat-status live">MVP</span></td><td>Fast sign-in for contributors and reviewers</td></tr>
+          <tr><td>22-language UI</td><td><span class="feat-status live">MVP</span></td><td>Lower friction for multilingual participation</td></tr>
+          <tr><td>GPS district auto-detection</td><td><span class="feat-status live">MVP</span></td><td>Anchor submissions to the right geography</td></tr>
+          <tr><td>Camera + gallery upload</td><td><span class="feat-status live">MVP</span></td><td>Support both live capture and existing photos</td></tr>
+          <tr><td>Blur / resolution quality check</td><td><span class="feat-status live">MVP</span></td><td>Improve training-data usefulness before review</td></tr>
+          <tr><td>Text + voice-to-text description</td><td><span class="feat-status live">MVP</span></td><td>Make rich captions easier to submit</td></tr>
+          <tr><td>Offline drafts + background sync</td><td><span class="feat-status live">MVP</span></td><td>Work reliably in low-connectivity regions</td></tr>
+          <tr><td>Admin review queue (A/R/F)</td><td><span class="feat-status live">MVP</span></td><td>Quality control for every image-caption pair</td></tr>
+          <tr><td>Coverage choropleth map</td><td><span class="feat-status live">MVP</span></td><td>Track district and village progress visually</td></tr>
+          <tr><td>CSV / COCO JSON export</td><td><span class="feat-status live">MVP</span></td><td>Package verified data for downstream ML use</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">Phase 2 Features</h3>
+        <table class="metric-table">
+          <tr><th>Feature</th><th>Status</th><th>Purpose</th></tr>
+          <tr><td>ML auto-quality scoring</td><td><span class="feat-status planned">Phase 2</span></td><td>Prioritize high-confidence submissions automatically</td></tr>
+          <tr><td>Gamification &amp; leaderboards</td><td><span class="feat-status planned">Phase 2</span></td><td>Improve contributor retention and momentum</td></tr>
+          <tr><td>HuggingFace auto-push</td><td><span class="feat-status planned">Phase 2</span></td><td>Publish verified datasets faster</td></tr>
+          <tr><td>Video collection support</td><td><span class="feat-status planned">Phase 2</span></td><td>Expand beyond still-image datasets</td></tr>
+          <tr><td>Contributor incentives / payments</td><td><span class="feat-status planned">Phase 2</span></td><td>Support sustained field participation</td></tr>
+          <tr><td>Public dataset explorer</td><td><span class="feat-status planned">Phase 2</span></td><td>Make discovery and transparency easier</td></tr>
+          <tr><td>Auto-captioning pipeline (GPT-4V)</td><td><span class="feat-status planned">Phase 2</span></td><td>Speed up review and annotation workflows</td></tr>
+          <tr><td>RLHF annotation interface</td><td><span class="feat-status planned">Phase 2</span></td><td>Support higher-order feedback collection</td></tr>
+          <tr><td>Real-time collaboration for reviewers</td><td><span class="feat-status planned">Phase 2</span></td><td>Coordinate teams on large review batches</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">Why This Split Helps</h3>
+      <div class="grid-3">
+        <div style="background: var(--saffron-light); border-radius: 12px; padding: 1rem; border-left: 4px solid var(--saffron);">
+          <div style="font-size: 1.5rem; margin-bottom: .4rem;">🧱</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--saffron-dark); margin-bottom: .3rem;">Cleaner Story</div>
+          <div style="font-size: 12px; color: var(--text-2);">Features now sit in their own roadmap view instead of crowding the metrics page.</div>
+        </div>
+        <div style="background: var(--navy-light); border-radius: 12px; padding: 1rem; border-left: 4px solid var(--navy);">
+          <div style="font-size: 1.5rem; margin-bottom: .4rem;">📌</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: .3rem;">Better Prioritization</div>
+          <div style="font-size: 12px; color: var(--text-2);">Stakeholders can quickly separate what ships in MVP from what belongs in Phase 2.</div>
+        </div>
+        <div style="background: var(--green-light); border-radius: 12px; padding: 1rem; border-left: 4px solid var(--green);">
+          <div style="font-size: 1.5rem; margin-bottom: .4rem;">🗂️</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: .3rem;">More Presentable</div>
+          <div style="font-size: 12px; color: var(--text-2);">Metrics &amp; PRD stays focused on targets, while Features becomes a cleaner product roadmap view.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- METRICS PANEL -->
+<div id="panel-metrics" class="panel">
+  <div class="page">
+    <h2 class="section-title" style="margin-bottom: 1.5rem;">Targets &amp; Outcomes</h2>
+
+    <div class="card" style="margin-bottom: 1.5rem;">
+      <h3 style="font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">Key Metrics — Year 1 Targets</h3>
+      <table class="metric-table">
+        <tr><th>Metric</th><th>Dimension</th><th>Target</th><th>Measurement</th></tr>
+        <tr><td>Districts with ≥ 100 images</td><td>Coverage</td><td><span class="target-pill">800 / 800</span></td><td>Coverage dashboard</td></tr>
+        <tr><td>Total approved image-caption pairs</td><td>Volume</td><td><span class="target-pill">10M+</span></td><td>Admin analytics DB</td></tr>
+        <tr><td>Submission approval rate</td><td>Quality</td><td><span class="target-pill">≥ 85%</span></td><td>Reviewer decisions</td></tr>
+        <tr><td>Average description length</td><td>Quality</td><td><span class="target-pill">≥ 25 words</span></td><td>NLP pipeline</td></tr>
+        <tr><td>Non-English multilingual submissions</td><td>Inclusivity</td><td><span class="target-pill">≥ 40%</span></td><td>Language detection</td></tr>
+        <tr><td>Submission-to-review turnaround</td><td>Speed</td><td><span class="target-pill">&lt; 48h</span></td><td>Timestamp delta</td></tr>
+        <tr><td>Offline sync success rate</td><td>Reliability</td><td><span class="target-pill">≥ 98%</span></td><td>Background sync logs</td></tr>
+        <tr><td>Contributor month-2 retention</td><td>Engagement</td><td><span class="target-pill">≥ 30%</span></td><td>Cohort analytics</td></tr>
+        <tr><td>App crash rate</td><td>Stability</td><td><span class="target-pill">&lt; 0.5%</span></td><td>Sentry reporting</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 1rem;">Expected Outcomes</h3>
+      <div class="grid-3">
+        <div style="background: var(--saffron-light); border-radius: 12px; padding: 1rem; border-left: 4px solid var(--saffron);">
+          <div style="font-size: 1.5rem; margin-bottom: .4rem;">🎯</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--saffron-dark); margin-bottom: .3rem;">Largest Indian VL Dataset</div>
+          <div style="font-size: 12px; color: var(--text-2);">10M+ verified pairs — largest structured Indian vision-language dataset ever assembled.</div>
+        </div>
+        <div style="background: var(--navy-light); border-radius: 12px; padding: 1rem; border-left: 4px solid var(--navy);">
+          <div style="font-size: 1.5rem; margin-bottom: .4rem;">🤖</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: .3rem;">Better AI for India</div>
+          <div style="font-size: 12px; color: var(--text-2);">Models fine-tuned on BharatDrishti will show measurably lower error rates on Indian visual tasks.</div>
+        </div>
+        <div style="background: var(--green-light); border-radius: 12px; padding: 1rem; border-left: 4px solid var(--green);">
+          <div style="font-size: 1.5rem; margin-bottom: .4rem;">🗺️</div>
+          <div style="font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: .3rem;">Visual Identity for Rural India</div>
+          <div style="font-size: 12px; color: var(--text-2);">Rural districts with zero digital visual presence gain documented cultural identity in AI training data.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="reviewModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Review Submission</h3>
+      <span id="modalDistrict" class="status-badge pending">Muzaffarpur, Bihar</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <div class="modal-img" id="modalImg">🌾</div>
+        <div style="margin-top: 12px; font-size: 12px; color: var(--text-3); display: flex; gap: 12px; flex-wrap: wrap;">
+          <span>📍 26.1209° N, 85.3647° E</span>
+          <span>📅 Apr 5, 2026 · 09:14 AM</span>
+          <span>📦 2.3MB · 1920×1440</span>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-item"><label>Caption</label><p id="modalCaption" style="background: var(--bg); padding: .75rem; border-radius: 10px; font-size: 13px; line-height: 1.6;">"Wheat fields at the edge of Kataiya Tola village in Muzaffarpur, Bihar. Farmers preparing for Rabi harvest season. Traditional handpump visible in background."</p></div>
+        <div class="meta-item"><label>Contributor</label><p>Ramesh Kumar · Field Agent · 1,420 submissions · 94% approval rate</p></div>
+        <div class="meta-item"><label>Rejection Reason (if rejecting)</label><select class="filter-select" style="width: 100%;"><option>Select reason...</option><option>Irrelevant image</option><option>Blurry / poor quality</option><option>Description too short</option><option>Wrong location</option><option>Duplicate</option></select></div>
+      </div>
+    </div>
+    <div class="review-actions">
+      <button class="rev-btn approve" onclick="closeModal()">✅ Approve (A)</button>
+      <button class="rev-btn reject" onclick="closeModal()">❌ Reject (R)</button>
+      <button class="rev-btn flag" onclick="closeModal()">🚩 Flag (F)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const screenMap = {
+    intro: 's1',
+    journey: 's2',
+    login: 's3',
+    otp: 's4',
+    location: 's5',
+    capture: 's6',
+    photoReady: 's6b',
+    describe: 's7',
+    submit: 's8',
+    success: 's9',
+    adminGateway: 's10'
+  };
+  const dotMap = {
+    intro: 1,
+    journey: 2,
+    login: 3,
+    otp: 3,
+    location: 4,
+    adminGateway: 4,
+    capture: 5,
+    photoReady: 5,
+    describe: 6,
+    submit: 7,
+    success: 8
+  };
+  let currentScreen = 'intro';
+  let selectedJourney = 'contributor';
+  let adminAccessGranted = false;
+
+  function goScreen(n) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const sid = screenMap[n] || ('s'+n);
+    const el = document.getElementById(sid);
+    if (el) el.classList.add('active');
+    currentScreen = n;
+    document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i === (dotMap[n]||n) - 1));
+  }
+
+  function showPanel(name) {
+    if (name === 'admin' && !adminAccessGranted) {
+      showPanel('contributor');
+      goScreen('journey');
+      return;
+    }
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('panel-' + name).classList.add('active');
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.panel === name));
+  }
+
+  function selectLang(el) { document.querySelectorAll('.lang-item').forEach(l => l.classList.remove('sel')); el.classList.add('sel'); }
+
+  function selectJourney(role) {
+    selectedJourney = role;
+    document.getElementById('journey-contributor').classList.toggle('selected', role === 'contributor');
+    document.getElementById('journey-admin').classList.toggle('selected', role === 'admin');
+    const roleLabel = role === 'admin' ? 'Admin Reviewer' : 'Contributor';
+    document.getElementById('selectedRoleLabel').textContent = roleLabel;
+    document.getElementById('loginRoleChip').textContent = roleLabel;
+    document.getElementById('loginRoleLabel').textContent = roleLabel;
+    document.getElementById('otpRoleLabel').textContent = roleLabel + ' access';
+  }
+
+  function continueAfterOtp() {
+    goScreen(selectedJourney === 'admin' ? 'adminGateway' : 'location');
+  }
+
+  function openAdminJourney() {
+    adminAccessGranted = true;
+    showPanel('admin');
+    setAdminTab('queue');
+  }
+
+  function updateWordCount() {
+    const words = document.getElementById('descArea').value.trim().split(/\s+/).filter(w => w).length;
+    document.getElementById('wordCount').textContent = words;
+  }
+
+  let voiceOn = false;
+  function toggleVoice() {
+    voiceOn = !voiceOn;
+    document.getElementById('voiceIcon').textContent = voiceOn ? '🔴' : '🎙️';
+    document.getElementById('voiceText').textContent = voiceOn ? 'Recording...' : 'Tap to speak';
+  }
+
+  function setAdminTab(tab) {
+    document.querySelectorAll('.admin-sub').forEach(s => s.style.display = 'none');
+    document.getElementById('admin-' + tab).style.display = 'block';
+    document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+    const tabMap = {overview:0, queue:1, coverage:2, contributors:3, export:4};
+    document.querySelectorAll('.sidebar-item')[tabMap[tab] || 0].classList.add('active');
+  }
+
+  function setFlowTab(tab) {
+    document.querySelectorAll('#panel-flows > .page > div[id]').forEach(d => d.style.display = 'none');
+    document.getElementById(tab).style.display = 'block';
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+
+  const modalData = {
+    wheat: { emoji: '🌾', title: 'Village wheat field', district: 'Muzaffarpur, Bihar', caption: '"Wheat fields at the edge of Kataiya Tola village in Muzaffarpur, Bihar. Farmers preparing for Rabi harvest season. Traditional handpump visible in background."' },
+    temple: { emoji: '🛕', title: 'Sawan festival temple', district: 'Jaipur, Rajasthan', caption: '"Local Shiv temple decorated with marigold flowers during Sawan festival near Sanganer, Jaipur. Devotees gathered for morning aarti."' },
+    market: { emoji: '🛒', title: 'Weekly haat bazaar', district: 'Madurai, Tamil Nadu', caption: '"Weekly haat bazaar in rural Tamil Nadu. Vendors selling fresh vegetables, handmade crafts, and traditional textiles. Busy footfall on market day."' },
+  };
+
+  function openModal(key) {
+    const d = modalData[key];
+    document.getElementById('reviewModal').classList.add('open');
+    document.getElementById('modalTitle').textContent = d.title;
+    document.getElementById('modalDistrict').textContent = d.district;
+    document.getElementById('modalImg').textContent = d.emoji;
+    document.getElementById('modalCaption').textContent = d.caption;
+  }
+  function closeModal() { document.getElementById('reviewModal').classList.remove('open'); }
+
+  // Chart bars
+  window.addEventListener('load', () => {
+    selectJourney('contributor');
+    const data = [4200, 5100, 3800, 6200, 7800, 5600, 4900, 8100, 7200, 6800, 9200, 8400, 7600, 10200];
+    const max = Math.max(...data);
+    const container = document.getElementById('chartBars');
+    if (!container) return;
+    container.parentElement.style.display = 'flex';
+    container.style.display = 'flex';
+    container.style.width = '100%';
+    container.style.alignItems = 'flex-end';
+    container.style.gap = '6px';
+    container.style.height = '80px';
+    data.forEach((v, i) => {
+      const bar = document.createElement('div');
+      const pct = (v / max * 100).toFixed(0);
+      bar.style.cssText = `flex:1; height:${pct}%; background: ${i === data.length-1 ? '#FF6B35' : '#0F3460'}; border-radius: 4px 4px 0 0; opacity:${i === data.length-1 ? 1 : 0.6}; cursor: pointer; transition: opacity .2s;`;
+      bar.title = v.toLocaleString() + ' submissions';
+      bar.onmouseenter = () => bar.style.opacity = '1';
+      bar.onmouseleave = () => bar.style.opacity = i === data.length-1 ? '1' : '0.6';
+      container.appendChild(bar);
+    });
+  });
+</script>
+</body>
+</html>
